@@ -27,20 +27,16 @@ public class Flag {
     @Column(name = "name")
     private String name;
 
-    @Column(name = "enabled")
-    private boolean enabled;
-
     public Flag() {
 
     }
 
-    public Flag(UUID id, UUID organizationId, UUID projectId, String key, String name, boolean enabled) {
+    public Flag(UUID id, UUID organizationId, UUID projectId, String key, String name) {
         this.id = id;
         this.organizationId = organizationId;
         this.projectId = projectId;
         this.key = key;
         this.name = name;
-        this.enabled = enabled;
     }
 
     public UUID getId() { return id; }
@@ -48,7 +44,4 @@ public class Flag {
     public UUID getProjectId() { return projectId; }
     public String getKey() { return key; }
     public String getName() { return name; }
-    public boolean isEnabled() { return enabled; }
-
-    public void setEnabled(boolean enabled) { this.enabled = enabled; }
 }

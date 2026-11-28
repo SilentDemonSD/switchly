@@ -29,7 +29,7 @@ public class FlagService {
             throw new ConflictException("A flag with key '" + key + "' already exists in this project");
         }
 
-        Flag flag = new Flag(UUID.randomUUID(), project.getOrganizationId(), project.getId(), key, name, false);
+        Flag flag = new Flag(UUID.randomUUID(), project.getOrganizationId(), project.getId(), key, name);
         return flagRepository.save(flag);
     }
 
@@ -41,11 +41,5 @@ public class FlagService {
     public List<Flag> getAllForProject(UUID projectId) {
         projectService.getById(projectId);  // 404 if it doesn't exist
         return flagRepository.findByProjectId(projectId);
-    }
-
-    public Flag setEnabled(UUID flagId, boolean enabled) {
-        Flag flag = getById(flagId);
-        flag.setEnabled(enabled);
-        return flagRepository.save(flag);
     }
 }

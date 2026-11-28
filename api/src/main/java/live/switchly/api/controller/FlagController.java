@@ -44,8 +44,4 @@ public class FlagController {
         return flagService.getById(flagId);
     }
 
-    @PutMapping("/flags/{flagId}/state")
-    public Flag setState(@PathVariable UUID flagId, @Valid @RequestBody UpdateFlagStateRequest request) {
-        return flagService.setEnabled(flagId, request.enabled());
-    }
 }
