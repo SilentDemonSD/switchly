@@ -16,8 +16,7 @@ services:
     pull_policy: always
     container_name: switchly-api
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/switchly?currentSchema=reference
-      SPRING_FLYWAY_SCHEMAS: reference
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/switchly
     ports:
       - "8080:8080"
     depends_on:

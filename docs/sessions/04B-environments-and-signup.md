@@ -20,6 +20,7 @@ Two big changes to your own code today:
 - Postgres is running. In `infra`: `docker compose up -d`.
 - **Stop the reference app** from 4A, so your own app can use port 8080: `docker compose stop api`.
 - Keep some data from session 3B — at least one organization, project and flag, with one flag turned on. Step 3 moves it to the new tables, and you'll want to watch that happen.
+- **Catching up after class?** If you already ran a reference app that includes this session, your database already has V2 and V3. That's fine: copy the migration files **exactly** as written here (so their checksums match), and Steps 9 and 17 will say `up to date` instead of migrating.
 
 ---
 

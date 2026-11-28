@@ -19,9 +19,9 @@ You'll still write and run **your own** code from your IDE, exactly as before.
 | What it is              | What you type in class             | The instructor's latest version           |
 | How you start it        | IDE, or `./mvnw spring-boot:run`   | `docker compose up -d`                    |
 | Address                 | `http://localhost:8080`            | `http://localhost:8080`                   |
-| Its tables live in      | Postgres, schema `public`          | Postgres, schema `reference`              |
+| Its data lives in       | Postgres (`switchly-postgres`)     | The **same** Postgres, the **same** tables |
 
-Both use port 8080, so **run one at a time**. Step 5 shows how to switch.
+Both use port 8080, so **run one at a time**. Step 5 shows how to switch. And both read and write the **same data** — an organization created through one shows up in the other.
 
 ---
 
@@ -48,8 +48,7 @@ services:
     pull_policy: always
     container_name: switchly-api
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/switchly?currentSchema=reference
-      SPRING_FLYWAY_SCHEMAS: reference
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/switchly
     ports:
       - "8080:8080"
     depends_on:
@@ -67,8 +66,7 @@ The `postgres` part is unchanged from session 3A. The new part is `api`:
 | `image: completeinterview/switchly-api:latest` | The reference app, published on Docker Hub. It's built for both Windows and Mac. |
 | `pull_policy: always` | Every time you run `docker compose up -d`, check Docker Hub for a newer version first. That's how you get the instructor's latest code without doing anything. |
 | `container_name: switchly-api` | The name you'll see in `docker compose ps` and Docker Desktop. |
-| `SPRING_DATASOURCE_URL: …postgres:5432…` | Where the database is — explained below. |
-| `SPRING_FLYWAY_SCHEMAS: reference` | Flyway creates a schema called `reference` and builds the app's tables there. Explained in Step 4. |
+| `SPRING_DATASOURCE_URL: …postgres:5432…` | Where the database is — explained below. It's the same `switchly` database your own app uses. |
 | `"8080:8080"` | Your laptop's door 8080 → the container's door 8080. |
 | `depends_on: - postgres` | Start Postgres before the app. |
 | `restart: on-failure` | If the app crashes, Docker starts it again. Explained below. |
@@ -98,7 +96,6 @@ Spring Boot reads both, and **the environment variable wins**. The name is the s
 
 ```
 spring.datasource.url    ←→    SPRING_DATASOURCE_URL
-spring.flyway.schemas    ←→    SPRING_FLYWAY_SCHEMAS
 ```
 
 That's how one image can run anywhere: on your laptop, in Docker, and later on a real server. Only the settings change.
@@ -149,11 +146,13 @@ docker compose logs -f api
 The `-f` means "follow" — keep showing new lines as they appear. You'll see the same kind of log as when you run the app yourself:
 
 ```
-Creating schema "reference" ...
-Migrating schema "reference" to version "1 - create organization project flag"
+Database: jdbc:postgresql://postgres:5432/switchly (PostgreSQL 17.x)
+Schema "public" is up to date. No migration necessary.
 ...
 Started SwitchlyApiApplication in 3.6 seconds
 ```
+
+`up to date`: your database already has every migration the reference app knows about. If the reference app is **newer** than your database, you'll see `Migrating schema "public" to version …` lines instead — Step 4 explains what that means for your own code.
 
 Press `Ctrl + C` to stop **watching** the log. The app keeps running.
 
@@ -166,23 +165,21 @@ curl http://localhost:8080/api/v1/orgs
 ```
 
 ```
-[]
+[{"id":"35277386-…","name":"Zomato"},{"id":"9c1d0a7e-…","name":"Swiggy"}]
 ```
 
-An empty list — the reference app has its own, empty tables. Create an organization:
+These are the organizations **you** created in session 3B. The reference app reads the same tables your own app wrote. Create one more:
 
 ```bash
 curl -X POST http://localhost:8080/api/v1/orgs \
-  -H "Content-Type: application/json" -d '{"name": "Zomato"}'
+  -H "Content-Type: application/json" -d '{"name": "Meesho"}'
 ```
 
 ```bash
 curl http://localhost:8080/api/v1/orgs
 ```
 
-```
-[{"id":"08a55352-…","name":"Zomato"}]
-```
+Meesho is in the list now.
 
 Now restart everything:
 
@@ -197,13 +194,13 @@ Wait a few seconds for the app to start (`docker compose logs api` should end wi
 curl http://localhost:8080/api/v1/orgs
 ```
 
-Zomato is still there.
+Meesho is still there.
 
 > **What can the reference app do?** Whatever the instructor has built so far. Right now, that's everything up to the last session. After each session, it learns the new things too.
 
 ---
 
-## Step 4 — Where its data lives
+## Step 4 — One database, two apps
 
 Open psql (still in `infra`):
 
@@ -211,49 +208,31 @@ Open psql (still in `infra`):
 docker compose exec postgres psql -U switchly -d switchly
 ```
 
-List the **schemas**:
-
 ```sql
-\dn
+SELECT * FROM organization;
 ```
 
-```
-        List of schemas
-   Name    |       Owner
------------+-------------------
- public    | pg_database_owner
- reference | switchly
-(2 rows)
-```
+Zomato, Swiggy and Meesho — rows written by **both** apps, in the same table. Quit psql (`\q`).
 
-A **schema** is a folder of tables inside one database. Until now, everything you made lived in the default one, `public`. The reference app keeps its tables in its own schema, `reference`.
+There's **one** database and **one** set of tables. Whichever app you run — yours or the reference app — reads and writes the same data. That also means they share **one migration history**: the `flyway_schema_history` table you met in session 3B.
 
-Look at its data — put the schema name in front of the table:
+### The one thing to watch: versions
 
-```sql
-SELECT * FROM reference.organization;
-```
+Every time the reference app starts, Flyway brings the database up to **the reference app's** version. The reference app is the instructor's latest code — so if you're behind, your database can end up **ahead of your own code**. Two things can then happen when you start your own app:
 
-```
-                  id                  |  name
---------------------------------------+--------
- 08a55352-7f1a-45b5-b190-f4145621a8d8 | Zomato
-(1 row)
-```
+**1. `Schema validation: missing column [...]` (or `missing table`)**
 
-And your own tables are exactly where you left them:
+The reference app ran a migration your code doesn't have yet, and the tables no longer match your entities. For example, after session 4B the `flag` table no longer has an `enabled` column — but if your `Flag.java` is still from session 3B, it does.
 
-```sql
-\dt
-```
+**Fix:** catch up. Do the sessions you missed, so your code is at the same version as the reference app.
 
-`\dt` shows only `public` — your own app's tables, untouched.
+**2. `Migration checksum mismatch for migration version 2`**
 
-### Why keep them apart?
+You wrote your own `V2__…sql`, but the database already ran **the instructor's** `V2`. If your file isn't **exactly** the same — an extra comment, a different name for a constraint — Flyway sees a different fingerprint and stops, just like when you edited V1 in session 3B.
 
-The reference app is usually **ahead** of your code. After today, it will already have new tables and columns that you haven't written yet. If both apps shared one set of tables, the reference app would change them, and the next time you started your own app, it would fail — complaining about tables and columns your code doesn't know about. With separate schemas, they never touch each other.
+**Fix:** copy the migration file **exactly** from the session doc. Don't retype or "improve" migrations.
 
-Quit psql (`\q`).
+> **Last resort: start the database from zero.** In `infra`: `docker compose down -v`, then `docker compose up -d`. This **deletes all your data**. The next app to start — yours or the reference app — rebuilds every table from its own migration files.
 
 ---
 
@@ -352,7 +331,6 @@ switchly/
 | **Pull** | Download an image. `pull_policy: always` = check for a newer one on every `up`. |
 | **Service name** | The name of a service in `docker-compose.yml` (`postgres`, `api`). Containers use it to reach each other. |
 | **Environment variable** | A setting given to a program from outside. `SPRING_DATASOURCE_URL` overrides `spring.datasource.url` from `application.yaml`. |
-| **Schema** | A folder of tables inside one database. `public` is the default; the reference app uses `reference`. |
 
 ---
 
@@ -367,7 +345,9 @@ switchly/
 | `docker compose ps` shows `switchly-api` as `Restarting`, or it's missing | Look at why: `docker compose logs api`. Scroll to the first `Caused by:` line. |
 | `curl: (7) Failed to connect to localhost port 8080` | The app is still starting. Wait a few seconds, check `docker compose logs api` for `Started SwitchlyApiApplication`. |
 | `curl` works, but you see an old version | `docker compose up -d` again — it pulls the newest version. |
-| Your own app fails to start after using the reference app | Make sure your own `application.yaml` still says `localhost:15432/switchly` — **without** `?currentSchema=reference`. That setting belongs only in `docker-compose.yml`. |
+| Your own app fails with `Schema validation: missing column [...]` after you used the reference app | The reference app upgraded the database past your code. Catch up on the sessions you missed (Step 4). |
+| Your own app fails with `Migration checksum mismatch for migration version N` | Your migration file isn't identical to the one the reference app already ran. Copy it exactly from the session doc (Step 4). |
+| The reference app keeps restarting, and `docker compose logs api` shows `Migration checksum mismatch` | The other way round: **your** app ran your version of a migration first. Copy the file exactly from the doc, start your own app once — or, last resort, `docker compose down -v` (deletes your data). |
 
 ---
 
