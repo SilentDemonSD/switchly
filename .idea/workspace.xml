@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5eae9565-c04f-4c51-b82d-43615ac1fd50" name="Changes" comment="feat: add flag slice with on-off state and homework&#10;&#10;- flag CRUD with idempotent PUT state, 409 on dup key, 400 on bad key, 404 on unknown id&#10;&#10;- optional description on create, DELETE flag returns 204" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="67" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="SIGN_OFF_COMMIT" value="true" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;history&quot;: [
+    {
+      &quot;state&quot;: &quot;OPEN&quot;,
+      &quot;assignee&quot;: &quot;SilentDemonSD&quot;,
+      &quot;author&quot;: &quot;SilentDemonSD&quot;
+    }
+  ],
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;SilentDemonSD&quot;,
+    &quot;author&quot;: &quot;SilentDemonSD&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/SilentDemonSD/switchly.git&quot;,
+    &quot;accountId&quot;: &quot;2ba3adde-0698-44ed-9013-6945f110e922&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.5625292542035245" />
+      <entry key="MS500" value="1.9266965970246954" />
+      <entry key="S2" value="3.1288503688417135" />
+      <entry key="S5" value="7.357830496461509" />
+      <entry key="S10" value="17.764673740027018" />
+      <entry key="S30" value="54.8145470204596" />
+      <entry key="S60" value="96.5904017015852" />
+      <entry key="M2" value="154.00207772988807" />
+      <entry key="M5" value="250.0469156553824" />
+      <entry key="M10" value="345.2106470624535" />
+      <entry key="M15" value="407.0255702819799" />
+      <entry key="M30" value="503.9658217654095" />
+      <entry key="H1" value="574.2482082069906" />
+      <entry key="H2" value="617.3027707249644" />
+      <entry key="H4" value="641.2448481822017" />
+      <entry key="D1" value="662.5744254443608" />
+      <entry key="W1" value="666.3644186208169" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="2.98496161545915E-4" />
+      <entry key="MS500" value="0.1973659197339751" />
+      <entry key="S2" value="0.7730346409874532" />
+      <entry key="S5" value="1.2585974087985232" />
+      <entry key="S10" value="1.561133183495311" />
+      <entry key="S30" value="1.834673910584549" />
+      <entry key="S60" value="1.9146617784086204" />
+      <entry key="M2" value="1.956687514645985" />
+      <entry key="M5" value="2.0037897345116846" />
+      <entry key="M10" value="2.190530167884186" />
+      <entry key="M15" value="2.452090443234343" />
+      <entry key="M30" value="3.1232591604856847" />
+      <entry key="H1" value="3.817488171203553" />
+      <entry key="H2" value="4.329094509948556" />
+      <entry key="H4" value="4.641647529339273" />
+      <entry key="D1" value="4.936801711123423" />
+      <entry key="W1" value="4.990882515824453" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.4922524779065673" />
+      <entry key="MS500" value="1.954413551027237" />
+      <entry key="S2" value="3.644707318601806" />
+      <entry key="S5" value="8.426215515474404" />
+      <entry key="S10" value="19.19788470774745" />
+      <entry key="S30" value="56.58991893522225" />
+      <entry key="S60" value="98.46826013562031" />
+      <entry key="M2" value="155.93611858670218" />
+      <entry key="M5" value="252.03800355789082" />
+      <entry key="M10" value="347.3898293556337" />
+      <entry key="M15" value="409.4665516283904" />
+      <entry key="M30" value="507.0797249907098" />
+      <entry key="H1" value="578.059267718165" />
+      <entry key="H2" value="621.6280403221181" />
+      <entry key="H4" value="645.8844015946908" />
+      <entry key="D1" value="667.5108499915494" />
+      <entry key="W1" value="671.3552465253362" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3Jy27x8gX5VfGNbvb7cPeW56RKM" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SONARLINT_PRECOMMIT_ANALYSIS&quot;: &quot;true&quot;,
+    &quot;Spring Boot.SwitchlyApiApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;assignment-01&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;ml.llm.AcpAgentsConfigurable&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="SwitchlyApiApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="api" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="live.switchly.api.SwitchlyApiApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5eae9565-c04f-4c51-b82d-43615ac1fd50" name="Changes" comment="" />
+      <created>1790618825632</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1790618825632</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="added session 02 document" />
+    <MESSAGE value="Organization and Project Layer Added -- README.md added" />
+    <MESSAGE value="feat: add flag slice with on-off state and homework&#10;&#10;- flag CRUD with idempotent PUT state, 409 on dup key, 400 on bad key, 404 on unknown id&#10;&#10;- optional description on create, DELETE flag returns 204" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add flag slice with on-off state and homework&#10;&#10;- flag CRUD with idempotent PUT state, 409 on dup key, 400 on bad key, 404 on unknown id&#10;&#10;- optional description on create, DELETE flag returns 204" />
+    <option name="OPTIMIZE_IMPORTS_BEFORE_PROJECT_COMMIT" value="true" />
+    <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
